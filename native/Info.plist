@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>CalendarBridge</string>
+<key>CFBundleIdentifier</key><string>local.dayline.calendar-bridge</string>
+<key>CFBundleName</key><string>Dayline Calendar Bridge</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSUIElement</key><true/>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Dayline reads your Exchange meetings to display them and keep a private database on this Mac. It never creates, edits, or deletes calendar events.</string>
+</dict></plist>
