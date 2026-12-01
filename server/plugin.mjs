@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { openCalendarDatabase } from './database.mjs';
+import { isAllowedCalendarOrigin } from './origins.mjs';
 
 const execute = promisify(execFile);
 
@@ -62,7 +63,7 @@ export function calendarApi() {
         res.setHeader('Cache-Control', 'no-store');
         const send = (code, value) => { res.statusCode = code; res.end(JSON.stringify(value)); };
         // Reject cross-origin writes and browser fetches from unrelated sites.
-        if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) return send(403, { error: 'Only this local application may access the calendar API.' });
+        if (!isAllowedCalendarOrigin(req.headers.origin, profile)) return send(403, { error: 'Only this local application may access the calendar API.' });
         try {
           if (url.pathname === '/api/events' && req.method === 'POST') {
             let body = '';

@@ -6,6 +6,6 @@ import { calendarApi } from './server/plugin.mjs';
 
 export default defineConfig({
   plugins: [react(), calendarApi()],
-  server: { host: '127.0.0.1', port: 4001, strictPort: true },
+  server: { host: '127.0.0.1', port: 4001, strictPort: true, allowedHosts: ['calendar.test'] },
   preview: { host: '127.0.0.1', port: 4002, strictPort: true },
 });

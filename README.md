@@ -25,7 +25,16 @@ when its source changes. Approve its Calendar permission prompt when requested.
 The agreed application range is **4001–4009**. Developer UI and its same-origin API
 use **4001**; the isolated agent profile uses **4002** through `npm run dev:agent`.
 The remaining ports are unused. Ports are strict: an occupied port causes startup
-to fail rather than silently move. No HTTPS domain or Mode Runner entry is configured.
+to fail rather than silently move.
+
+The local Mode Runner entry **Calendar → Local** runs `npm run dev` from this
+checkout and uses its existing `.local/developer/calendar.sqlite` database and
+account mapping. The agreed HTTPS address is **https://calendar.test**, routed
+through the local Caddy proxy to port 4001. Mode Runner displays that HTTPS URL.
+The proxy must be running, its local CA must be trusted, and `calendar.test` must
+resolve to `127.0.0.1`. Host-specific Mode Runner, Caddy, and hosts configuration
+stays outside this public repository. API writes accept this exact HTTPS origin
+and the developer loopback origins; the agent profile remains isolated.
 
 ## Calendar behavior
 
